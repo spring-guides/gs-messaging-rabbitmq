@@ -21,7 +21,9 @@ public class Runner implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		System.out.println("Sending message...");
 		rabbitTemplate.convertAndSend(MessagingRabbitmqApplication.topicExchangeName, "foo.bar.baz", "Hello from RabbitMQ!");
-		receiver.getLatch().await(10000, TimeUnit.MILLISECONDS);
+		if (!receiver.getLatch().await(10, TimeUnit.SECONDS)) {
+			throw new IllegalStateException("No RabbitMQ message received within 10 seconds");
+		}
 	}
 
 }
