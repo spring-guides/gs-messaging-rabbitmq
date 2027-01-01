@@ -121,8 +121,9 @@ In this case, we use a topic exchange, and the queue is bound with a routing key
 
 == Send a Test Message
 
-In this sample, test messages are sent by a `CommandLineRunner`, which also waits for the
-latch in the receiver and closes the application context. The following listing (from
+The `CommandLineRunner` sends a test message and waits up to 10 seconds for the
+receiver to count down its latch. If the wait times out, the runner throws an
+`IllegalStateException` to report that no message was received. The following listing (from
 `src/main/java/com.example.messagingrabbitmq/Runner.java`) shows how it works:
 
 ====
